@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The International Freight Forwarder — Activity 2.2.1</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f0e8;
+    --cream: #ede8dc;
+    --orange: #e8500a;
+    --orange-dim: #c44208;
+    --steel: #1e2a38;
+    --mid: #3a4a5c;
+    --light: #8fa3b8;
+    --accent: #f0b429;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    background: var(--black);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6rem 6vw 4rem;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 70% 40%, rgba(232,80,10,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 12vw, 11rem);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    color: var(--white);
+    opacity: 0;
+    animation: fadeUp 0.9s 0.35s forwards;
+  }
+
+  .hero h1 span { color: var(--orange); }
+
+  .hero-sub {
+    max-width: 560px;
+    margin-top: 2rem;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--light);
+    font-weight: 300;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.55s forwards;
+  }
+
+  .hero-stat-row {
+    display: flex;
+    gap: 3rem;
+    margin-top: 3.5rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.75s forwards;
+  }
+
+  .hero-stat .num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem;
+    color: var(--orange);
+    line-height: 1;
+  }
+
+  .hero-stat .label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--light);
+    margin-top: 0.3rem;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 6vw;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--light);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    opacity: 0;
+    animation: fadeUp 1s 1.2s forwards;
+  }
+
+  .scroll-hint::before {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--orange);
+    animation: lineGrow 1s 1.5s both;
+  }
+
+  /* ─── SECTION WRAPPER ─── */
+  section {
+    padding: 6rem 6vw;
+  }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .section-label::after {
+    content: '';
+    height: 1px;
+    width: 60px;
+    background: var(--orange);
+    opacity: 0.4;
+  }
+
+  h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    line-height: 1;
+    letter-spacing: 0.02em;
+    margin-bottom: 2.5rem;
+  }
+
+  /* ─── WHO IS ─── */
+  .who-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .who-text p {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #ccc;
+    margin-bottom: 1.4rem;
+  }
+
+  .who-text strong { color: var(--white); }
+
+  .who-analogy {
+    background: var(--steel);
+    border-left: 3px solid var(--orange);
+    padding: 1.8rem 2rem;
+    border-radius: 0 8px 8px 0;
+    margin-top: 1rem;
+  }
+
+  .who-analogy .quote-mark {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    color: var(--orange);
+    line-height: 0.5;
+    margin-bottom: 1rem;
+    opacity: 0.4;
+  }
+
+  .who-analogy p {
+    font-style: italic;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: var(--cream);
+  }
+
+  .who-analogy .source {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--light);
+    margin-top: 1rem;
+    font-style: normal;
+  }
+
+  /* ─── FUNCTIONS CARDS ─── */
+  .functions-bg {
+    background: var(--steel);
+  }
+
+  .functions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1rem;
+  }
+
+  .fn-card {
+    background: var(--black);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px;
+    padding: 2rem 1.8rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s;
+    cursor: default;
+  }
+
+  .fn-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: var(--orange);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s;
+  }
+
+  .fn-card:hover { transform: translateY(-5px); border-color: rgba(232,80,10,0.3); }
+  .fn-card:hover::before { transform: scaleX(1); }
+
+  .fn-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .fn-card h3 {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 0.8rem;
+  }
+
+  .fn-card p {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--light);
+  }
+
+  /* ─── FLOW DIAGRAM ─── */
+  .diagram-section { background: var(--black); }
+
+  .diagram-scroll-wrapper {
+    overflow-x: auto;
+    padding-bottom: 1rem;
+  }
+
+  .flow-diagram {
+    min-width: 900px;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin-top: 2rem;
+  }
+
+  .flow-node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+  }
+
+  .flow-box {
+    background: var(--steel);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 1.2rem 1rem;
+    width: 130px;
+    text-align: center;
+    position: relative;
+    transition: background 0.3s, border-color 0.3s;
+  }
+
+  .flow-box:hover { background: var(--mid); border-color: var(--orange); }
+
+  .flow-box.forwarder {
+    background: var(--orange);
+    border-color: var(--orange);
+    width: 155px;
+    padding: 1.5rem 1rem;
+  }
+
+  .flow-box .node-icon { font-size: 1.8rem; margin-bottom: 0.5rem; }
+
+  .flow-box .node-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--white);
+    margin-bottom: 0.3rem;
+  }
+
+  .flow-box.forwarder .node-title { color: var(--black); font-weight: 700; }
+
+  .flow-box .node-desc {
+    font-size: 0.72rem;
+    color: var(--light);
+    line-height: 1.4;
+  }
+
+  .flow-box.forwarder .node-desc { color: rgba(0,0,0,0.7); }
+
+  .flow-arrow {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 0 0.3rem;
+  }
+
+  .arrow-line {
+    width: 40px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--light), var(--orange));
+    position: relative;
+  }
+
+  .arrow-line::after {
+    content: '▶';
+    position: absolute;
+    right: -8px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--orange);
+    font-size: 0.75rem;
+    line-height: 1;
+  }
+
+  .arrow-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    color: var(--light);
+    white-space: nowrap;
+    margin-top: 4px;
+  }
+
+  /* info flows below */
+  .flow-info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-top: 1.5rem;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .info-badge {
+    background: rgba(232,80,10,0.12);
+    border: 1px solid rgba(232,80,10,0.3);
+    border-radius: 6px;
+    padding: 0.6rem 1rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--orange);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* ─── MOCK SCENARIO ─── */
+  .scenario-bg {
+    background: #0d1621;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .scenario-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .scenario-badge {
+    background: var(--orange);
+    color: var(--black);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 0.35rem 0.85rem;
+    border-radius: 4px;
+  }
+
+  .scenario-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.05em;
+  }
+
+  .scenario-card {
+    background: var(--steel);
+    border-radius: 16px;
+    padding: 2.5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+  }
+
+  .scenario-context h4 {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--orange);
+    margin-bottom: 1rem;
+  }
+
+  .scenario-context p {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: #bbb;
+  }
+
+  .scenario-context p strong { color: var(--white); }
+
+  .decision-box { margin-top: 1.5rem; }
+
+  .decision-box h4 {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+
+  .option {
+    background: var(--black);
+    border-radius: 10px;
+    padding: 1.2rem 1.4rem;
+    margin-bottom: 1rem;
+    border: 1px solid transparent;
+    transition: border-color 0.3s;
+    cursor: pointer;
+  }
+
+  .option:hover { border-color: var(--orange); }
+
+  .option.chosen { border-color: var(--orange); background: rgba(232,80,10,0.08); }
+
+  .option-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+  }
+
+  .option-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--white);
+  }
+
+  .option-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .option-tag.risky { background: rgba(220,50,50,0.2); color: #f87171; }
+  .option-tag.optimal { background: rgba(34,197,94,0.15); color: #4ade80; }
+  .option-tag.slow { background: rgba(240,180,41,0.15); color: var(--accent); }
+
+  .option p {
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--light);
+  }
+
+  .outcome-reveal {
+    margin-top: 1.5rem;
+    background: rgba(240,180,41,0.08);
+    border: 1px solid rgba(240,180,41,0.25);
+    border-radius: 10px;
+    padding: 1.2rem 1.4rem;
+  }
+
+  .outcome-reveal h5 {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+
+  .outcome-reveal p {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: #ccc;
+  }
+
+  /* ─── STAKEHOLDERS ─── */
+  .stake-bg { background: var(--steel); }
+
+  .stake-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .stake-card {
+    background: var(--black);
+    border-radius: 12px;
+    padding: 1.8rem 1.5rem;
+    border-bottom: 3px solid transparent;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .stake-card:hover { transform: translateY(-4px); }
+  .stake-card:nth-child(1) { border-color: #60a5fa; }
+  .stake-card:nth-child(2) { border-color: #4ade80; }
+  .stake-card:nth-child(3) { border-color: #f87171; }
+  .stake-card:nth-child(4) { border-color: var(--accent); }
+
+  .stake-icon { font-size: 2rem; margin-bottom: 1rem; }
+
+  .stake-card h3 {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--white);
+    margin-bottom: 0.8rem;
+  }
+
+  .stake-card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .stake-card ul li {
+    font-size: 0.85rem;
+    color: var(--light);
+    padding-left: 1rem;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .stake-card ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--orange);
+    font-size: 0.75rem;
+  }
+
+  /* ─── DISRUPTION VS PREVENTION ─── */
+  .disruption-section { background: var(--black); }
+
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+
+  .compare-col { border-radius: 14px; overflow: hidden; }
+
+  .compare-header {
+    padding: 1.2rem 1.8rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-weight: 700;
+  }
+
+  .bad-header { background: rgba(220,50,50,0.2); color: #f87171; }
+  .good-header { background: rgba(34,197,94,0.15); color: #4ade80; }
+
+  .compare-body {
+    background: var(--steel);
+    padding: 1.8rem;
+  }
+
+  .compare-item {
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    padding: 1rem 0;
+  }
+
+  .compare-item:last-child { border-bottom: none; }
+
+  .compare-item .ci-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--white);
+    margin-bottom: 0.4rem;
+  }
+
+  .compare-item p {
+    font-size: 0.87rem;
+    color: var(--light);
+    line-height: 1.6;
+  }
+
+  /* ─── SUSTAINABILITY ─── */
+  .sustain-bg {
+    background: #0a1a12;
+    border-top: 1px solid rgba(74,222,128,0.1);
+  }
+
+  .sustain-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .sustain-card {
+    background: rgba(34,197,94,0.06);
+    border: 1px solid rgba(34,197,94,0.15);
+    border-radius: 12px;
+    padding: 1.8rem;
+  }
+
+  .sustain-card h3 {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #4ade80;
+    margin-bottom: 0.8rem;
+  }
+
+  .sustain-card p {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: #aaa;
+  }
+
+  /* ─── REFERENCES ─── */
+  .ref-section { background: var(--steel); }
+
+  .ref-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    margin-top: 1.5rem;
+  }
+
+  .ref-list li {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--light);
+    padding-left: 1.5rem;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .ref-list li::before {
+    content: '[' counter(ref) ']';
+    counter-increment: ref;
+    position: absolute;
+    left: 0;
+    color: var(--orange);
+  }
+
+  .ref-list { counter-reset: ref; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--black);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 3rem 6vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-left {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.08em;
+    color: var(--white);
+  }
+
+  .footer-left span { color: var(--orange); }
+
+  .footer-right {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--light);
+    text-align: right;
+    line-height: 1.8;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 1.2rem 6vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.1em;
+    color: var(--white);
+  }
+
+  .nav-logo span { color: var(--orange); }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--light);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--orange); }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes lineGrow {
+    from { width: 0; }
+    to   { width: 40px; }
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    .who-grid, .compare-grid, .stake-grid, .sustain-grid { grid-template-columns: 1fr; }
+    .stake-grid { grid-template-columns: 1fr 1fr; }
+    .scenario-card { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .hero-stat-row { gap: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">FREIGHT<span>FWD</span></div>
+  <ul class="nav-links">
+    <li><a href="#who">Who</a></li>
+    <li><a href="#functions">Functions</a></li>
+    <li><a href="#flow">Flow</a></li>
+    <li><a href="#scenario">Scenario</a></li>
+    <li><a href="#stakeholders">Stakeholders</a></li>
+    <li><a href="#sustainability">Sustainability</a></li>
+    <li><a href="#references">References</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="top">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-tag">Activity 2.2.1 — International Trade Logistics</div>
+  <h1>THE<br><span>FREIGHT</span><br>FORWARDER</h1>
+  <p class="hero-sub">The invisible architect of global commerce. Every product you touch has crossed borders guided by one specialist who speaks the language of customs, carriers, and cargo.</p>
+  <div class="hero-stat-row">
+    <div class="hero-stat">
+      <div class="num">$176B</div>
+      <div class="label">Market Size 2024</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num">+5.2%</div>
+      <div class="label">Annual Growth (CAGR)</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num">4</div>
+      <div class="label">Transport Modes</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num">200+</div>
+      <div class="label">Countries Served</div>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll to explore</div>
+</div>
+
+<!-- WHO IS -->
+<section id="who">
+  <div class="section-label">01 — Definition</div>
+  <h2>WHO IS AN<br>INTERNATIONAL<br>FREIGHT FORWARDER?</h2>
+  <div class="who-grid">
+    <div class="who-text">
+      <p>An <strong>international freight forwarder</strong> is a specialized logistics intermediary that coordinates the end-to-end movement of goods across international borders on behalf of importers and exporters. They do not physically transport goods — instead, they act as expert orchestrators who connect businesses with the right carriers, routes, and regulatory processes.</p>
+      <p>They are licensed professionals (typically holding FIATA, IATA, or national customs broker licenses) with deep expertise in trade law, tariff classifications, incoterms, cargo insurance, and multimodal transport operations.</p>
+      <p>Think of a global supply chain as an orchestra. The manufacturer plays the violin, the carrier plays the drums — but <strong>the freight forwarder conducts.</strong> Without the conductor, every instrument plays on a different beat.</p>
+    </div>
+    <div>
+      <div class="who-analogy">
+        <div class="quote-mark">"</div>
+        <p>Think of an international freight forwarder as a travel agent for cargo — an expert that coordinates the movement of goods across countries and continents, scheduling shipments, navigating customs, managing documentation, and ensuring cargo reaches its destination safely and on time.</p>
+        <div class="source">— CAF Worldwide, 2025</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FUNCTIONS -->
+<section id="functions" class="functions-bg">
+  <div class="section-label">02 — Core Functions</div>
+  <h2>WHAT DOES<br>A FORWARDER DO?</h2>
+  <div class="functions-grid">
+    <div class="fn-card">
+      <div class="fn-icon">🛃</div>
+      <h3>Customs Clearance</h3>
+      <p>Prepares and submits customs declarations, manages import/export permits, and ensures compliance with the destination country's trade regulations to prevent costly delays or seizures.</p>
+    </div>
+    <div class="fn-card">
+      <div class="fn-icon">🚢</div>
+      <h3>Multimodal Transport</h3>
+      <p>Selects and coordinates the optimal mix of sea, air, road, and rail transport based on cost, urgency, cargo type, and route availability — managing each handoff point seamlessly.</p>
+    </div>
+    <div class="fn-card">
+      <div class="fn-icon">📄</div>
+      <h3>Documentation Management</h3>
+      <p>Prepares Bills of Lading, Airway Bills, Certificates of Origin, Packing Lists, Commercial Invoices, and Letters of Credit — the paperwork that makes global trade legally valid.</p>
+    </div>
+    <div class="fn-card">
+      <div class="fn-icon">📦</div>
+      <h3>Cargo Consolidation (LCL)</h3>
+      <p>Combines smaller shipments from multiple shippers into one full container, enabling SMEs to access competitive ocean rates without needing a full container load.</p>
+    </div>
+    <div class="fn-card">
+      <div class="fn-icon">🔒</div>
+      <h3>Cargo Insurance</h3>
+      <p>Advises on and arranges marine cargo insurance to protect against loss, damage, or theft during transit — a critical risk management layer in international trade.</p>
+    </div>
+    <div class="fn-card">
+      <div class="fn-icon">🏭</div>
+      <h3>Warehousing & Distribution</h3>
+      <p>Provides short- and long-term storage at origin, transit hubs, or destination, including inventory management and order fulfillment support for importers.</p>
+    </div>
+    <div class="fn-card">
+      <div class="fn-icon">💰</div>
+      <h3>Rate Negotiation</h3>
+      <p>Leverages volume relationships with carriers (shipping lines, airlines, truckers) to negotiate preferential rates, passing savings to clients who couldn't achieve them independently.</p>
+    </div>
+    <div class="fn-card">
+      <div class="fn-icon">📡</div>
+      <h3>Real-Time Tracking</h3>
+      <p>Provides end-to-end shipment visibility through digital platforms, IoT tracking, and integrated dashboards — giving shippers full transparency over their supply chain.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FLOW DIAGRAM -->
+<section id="flow" class="diagram-section">
+  <div class="section-label">03 — Information & Goods Flow</div>
+  <h2>SUPPLY CHAIN<br>FLOW DIAGRAM</h2>
+  <p style="color:var(--light); font-size:0.9rem; margin-bottom:1.5rem; max-width:600px;">The freight forwarder sits at the center of the flow, connecting every actor. Both goods (physical) and information (documents, compliance, tracking) pass through their hands.</p>
+
+  <div class="diagram-scroll-wrapper">
+    <div class="flow-diagram">
+
+      <div class="flow-node">
+        <div class="flow-box">
+          <div class="node-icon">🏭</div>
+          <div class="node-title">Supplier / Manufacturer</div>
+          <div class="node-desc">Produces goods, prepares commercial invoice & packing list</div>
+        </div>
+      </div>
+
+      <div class="flow-arrow">
+        <div class="arrow-line"></div>
+        <div class="arrow-label">Export docs + cargo</div>
+      </div>
+
+      <div class="flow-node">
+        <div class="flow-box forwarder">
+          <div class="node-icon">⚙️</div>
+          <div class="node-title">FREIGHT FORWARDER</div>
+          <div class="node-desc">Customs, carrier booking, consolidation, insurance, tracking</div>
+        </div>
+      </div>
+
+      <div class="flow-arrow">
+        <div class="arrow-line"></div>
+        <div class="arrow-label">Booking + B/L</div>
+      </div>
+
+      <div class="flow-node">
+        <div class="flow-box">
+          <div class="node-icon">🚢✈️</div>
+          <div class="node-title">Carrier (Sea / Air / Road)</div>
+          <div class="node-desc">Physical transport of cargo along the agreed route</div>
+        </div>
+      </div>
+
+      <div class="flow-arrow">
+        <div class="arrow-line"></div>
+        <div class="arrow-label">Arrival + delivery order</div>
+      </div>
+
+      <div class="flow-node">
+        <div class="flow-box">
+          <div class="node-icon">🛃</div>
+          <div class="node-title">Customs Authority (Dest.)</div>
+          <div class="node-desc">Reviews declarations, collects duties, releases cargo</div>
+        </div>
+      </div>
+
+      <div class="flow-arrow">
+        <div class="arrow-line"></div>
+        <div class="arrow-label">Cleared cargo</div>
+      </div>
+
+      <div class="flow-node">
+        <div class="flow-box">
+          <div class="node-icon">🏪</div>
+          <div class="node-title">Importer / Buyer</div>
+          <div class="node-desc">Receives goods, pays duties, distributes to customers</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="flow-info-row">
+    <div class="info-badge">📋 Documents: B/L · AWB · Certificate of Origin · Packing List</div>
+    <div class="info-badge">💸 Finance: L/C · Insurance · Duty Payment · Freight Invoice</div>
+    <div class="info-badge">📡 Info: Real-time tracking · ETA updates · Exception alerts</div>
+    <div class="info-badge">⚖️ Compliance: HS Codes · Incoterms · Sanctions check · AES Filing</div>
+  </div>
+</section>
+
+<!-- MOCK SCENARIO -->
+<section id="scenario" class="scenario-bg">
+  <div class="section-label">04 — Mock Scenario</div>
+  <div class="scenario-header">
+    <div class="scenario-badge">Critical Decision</div>
+    <div class="scenario-title">Port Closure in Shanghai — What Does the Forwarder Do?</div>
+  </div>
+
+  <div class="scenario-card">
+    <div class="scenario-context">
+      <h4>📍 Situation</h4>
+      <p>It's <strong>Day 1 of a 72-hour port delay</strong> at Shanghai (CNSHA). A Mexican electronics importer (client) has <strong>2,000 units of consumer laptops</strong> in a container scheduled for departure. The Black Friday sale window opens in <strong>18 days</strong>. The port is congested due to a typhoon warning. The FOB contract puts the risk on the buyer once goods are aboard.</p>
+      <p style="margin-top:1rem;">The freight forwarder receives the alert at 6:00 AM. Three options are on the table. The clock is ticking.</p>
+
+      <div class="outcome-reveal">
+        <h5>💡 Key Context</h5>
+        <p>Air freight costs ~6× more than sea. The client's margin on this shipment is 18%. A 5-day delay to the sale window means losing ~$40,000 in revenue. The forwarder must weigh cost vs. risk vs. client relationship.</p>
+      </div>
+    </div>
+
+    <div class="decision-box">
+      <h4>⚡ Forwarder's Options</h4>
+
+      <div class="option" onclick="this.classList.toggle('chosen')">
+        <div class="option-header">
+          <span class="option-label">Option A — Wait It Out</span>
+          <span class="option-tag risky">Risky</span>
+        </div>
+        <p>Keep cargo in Shanghai, monitor port reopening. If the delay extends to 7+ days, the sale window is missed. No additional cost, but high timeline risk. Client relationship may suffer.</p>
+      </div>
+
+      <div class="option" onclick="this.classList.toggle('chosen')">
+        <div class="option-header">
+          <span class="option-label">Option B — Reroute via Ningbo</span>
+          <span class="option-tag optimal">Optimal ✓</span>
+        </div>
+        <p>Truck cargo 200km to Ningbo port (3–4 hrs). Higher trucking cost (+$800), but maintains sea freight timeline with 2-day delay instead of 5. Pre-booked space on Evergreen vessel. Complies with FOB terms.</p>
+      </div>
+
+      <div class="option" onclick="this.classList.toggle('chosen')">
+        <div class="option-header">
+          <span class="option-label">Option C — Switch to Air Freight</span>
+          <span class="option-tag slow">High Cost</span>
+        </div>
+        <p>Transfer to Pudong Airport for next-day air freight to CDMX. Adds $12,000 in freight costs. Guaranteed on-time arrival. Only viable if client approves the cost delta and cargo value justifies it.</p>
+      </div>
+
+      <div class="outcome-reveal">
+        <h5>🏆 Forwarder's Decision</h5>
+        <p>The forwarder recommends <strong>Option B</strong> — reroute to Ningbo. This preserves the sale window, minimizes cost impact, maintains the sea freight mode, and demonstrates proactive problem-solving. The client agrees in 20 minutes. Shipment departs on schedule.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STAKEHOLDERS -->
+<section id="stakeholders" class="stake-bg">
+  <div class="section-label">05 — Stakeholder Impact</div>
+  <h2>WHO IS AFFECTED<br>BY THE FORWARDER'S<br>DECISIONS?</h2>
+  <div class="stake-grid">
+    <div class="stake-card">
+      <div class="stake-icon">🏢</div>
+      <h3>Shipper / Exporter</h3>
+      <ul>
+        <li>Depends on forwarder for export clearance speed</li>
+        <li>Freight costs directly affect product competitiveness</li>
+        <li>Wrong documentation = cargo held, reputation at risk</li>
+        <li>Expert forwarder = faster cash flow from L/C release</li>
+      </ul>
+    </div>
+    <div class="stake-card">
+      <div class="stake-icon">🚢</div>
+      <h3>Carrier</h3>
+      <ul>
+        <li>Forwarder is often their largest volume customer</li>
+        <li>Receives consolidated loads, improving utilization</li>
+        <li>Depends on accurate cargo manifests to avoid penalties</li>
+        <li>Forwarder's mode choice directly impacts revenue split</li>
+      </ul>
+    </div>
+    <div class="stake-card">
+      <div class="stake-icon">⚖️</div>
+      <h3>Customs / Regulator</h3>
+      <ul>
+        <li>Accurate HS codes = faster processing, correct duty collection</li>
+        <li>Errors in declarations lead to audits and penalties</li>
+        <li>Trusted forwarders get "green lane" priority clearance</li>
+        <li>AEO-certified forwarders reduce border inspection burden</li>
+      </ul>
+    </div>
+    <div class="stake-card">
+      <div class="stake-icon">🛍️</div>
+      <h3>End Customer / Importer</h3>
+      <ul>
+        <li>Delivery reliability directly shapes brand perception</li>
+        <li>Unexpected duties = surprised landed cost, margin loss</li>
+        <li>Forwarder delays cascade into stockouts and lost sales</li>
+        <li>Good forwarder = predictable supply, competitive pricing</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- DISRUPTION vs PREVENTION -->
+<section id="disruption" class="disruption-section">
+  <div class="section-label">06 — Risk Analysis</div>
+  <h2>AMPLIFYING<br>VS. PREVENTING<br>DISRUPTIONS</h2>
+  <div class="compare-grid">
+    <div class="compare-col">
+      <div class="compare-header bad-header">⚠️ When a Bad Forwarder Amplifies Disruption</div>
+      <div class="compare-body">
+        <div class="compare-item">
+          <div class="ci-title">Wrong HS Code</div>
+          <p>Misclassification triggers antidumping duties or import bans. A $0.30/unit error becomes a $150,000 penalty for a 500,000-unit shipment.</p>
+        </div>
+        <div class="compare-item">
+          <div class="ci-title">No Contingency Plan</div>
+          <p>Port closure at Rotterdam? No alternative route pre-booked. Cargo sits for 9 days. Client misses product launch date. Contract penalty clause is triggered.</p>
+        </div>
+        <div class="compare-item">
+          <div class="ci-title">Cargo Not Insured</div>
+          <p>Forwarder skips marine insurance to cut cost. Container falls overboard in Pacific. Full shipment value ($250,000) is unrecoverable — client bears total loss.</p>
+        </div>
+        <div class="compare-item">
+          <div class="ci-title">Documentation Errors</div>
+          <p>Incorrect Certificate of Origin during US-China tariff periods. Goods held at port, $40,000 in additional duties, and legal review delays release by 3 weeks.</p>
+        </div>
+      </div>
+    </div>
+    <div class="compare-col">
+      <div class="compare-header good-header">✅ When a Great Forwarder Prevents Disruption</div>
+      <div class="compare-body">
+        <div class="compare-item">
+          <div class="ci-title">Proactive Rerouting</div>
+          <p>Red Sea crisis (2024): forwarder detected piracy alerts 10 days early, rerouted via Cape of Good Hope with pre-booked alternative carriers. Zero delay for client.</p>
+        </div>
+        <div class="compare-item">
+          <div class="ci-title">Pre-Clearance Filing</div>
+          <p>Submits AMS/AFR filings 72 hours before vessel arrival. Cargo pre-cleared before ship docks — client picks up goods same day, 4 days faster than competitors.</p>
+        </div>
+        <div class="compare-item">
+          <div class="ci-title">Mode Shift Decision</div>
+          <p>Air-to-sea switch for non-urgent cargo saves $8,000 per shipment. Over 12 annual shipments, that's $96,000 saved — reinvested in marketing and growth.</p>
+        </div>
+        <div class="compare-item">
+          <div class="ci-title">Regulatory Intelligence</div>
+          <p>Forwarder flags new US Section 301 tariff 30 days before implementation. Client restructures sourcing from China to Vietnam, avoiding 25% duty entirely.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUSTAINABILITY -->
+<section id="sustainability" class="sustain-bg">
+  <div class="section-label">07 — Ethics & Sustainability</div>
+  <h2>THE GREEN &<br>ETHICAL FORWARDER</h2>
+  <div class="sustain-grid">
+    <div class="sustain-card">
+      <h3>🌿 Carbon-Neutral Shipping</h3>
+      <p>Leading forwarders (DHL, Kuehne+Nagel) now offer carbon-offset options and sustainable aviation fuel (SAF) programs. Sea freight emits ~40× less CO₂ per ton-km than air — an ethical forwarder recommends sea when timelines allow, reducing the client's Scope 3 emissions significantly.</p>
+    </div>
+    <div class="sustain-card">
+      <h3>⚖️ Trade Compliance Ethics</h3>
+      <p>Ethical forwarders refuse to assist in duty evasion, under-valuation, or sanctions violations. In 2024, several major forwarders lost licenses for helping clients circumvent Russian sanctions. AEO (Authorized Economic Operator) certification signals highest compliance standards.</p>
+    </div>
+    <div class="sustain-card">
+      <h3>🤝 SME Access & Fairness</h3>
+      <p>Through LCL consolidation, freight forwarders democratize access to global trade for small businesses in developing markets — including Mexican exporters — who cannot fill full containers. This levels the playing field against large multinationals with dedicated logistics teams.</p>
+    </div>
+  </div>
+</section>
+
+<!-- REFERENCES -->
+<section id="references" class="ref-section">
+  <div class="section-label">08 — Sources</div>
+  <h2>REFERENCE LIST</h2>
+  <ul class="ref-list">
+    <li>CAF Worldwide (2025). <em>The Importance of International Freight Forwarders.</em> Retrieved from cafworldwide.com</li>
+    <li>Frayto (2024). <em>Understanding International Freight Forwarding: Key Stages and Benefits.</em> Retrieved from frayto.com</li>
+    <li>Global Trade Magazine (2025). <em>International Freight Forwarding Market Set to Surpass USD 167.2 Billion by 2032.</em> Retrieved from globaltrademag.com</li>
+    <li>Modaltrans (2025). <em>The Role of Freight Forwarding in Global Trade.</em> Retrieved from modaltrans.com</li>
+    <li>ShipNetwork (2024). <em>Guide to International Freight Forwarding in 2024.</em> Retrieved from shipnetwork.com</li>
+    <li>Straits Research (2025). <em>Freight Forwarding Market Size, Share & Trends Report 2033.</em> Retrieved from straitsresearch.com</li>
+    <li>Transport Intelligence (2024). <em>The Global Freight Forwarding Market to Expand by 1.7% in 2024.</em> Retrieved from ti-insight.com</li>
+    <li>Fortune Business Insights (2025). <em>Freight Forwarding Market Size, Share & Trends Report 2032.</em> Retrieved from fortunebusinessinsights.com</li>
+    <li>FIATA — International Federation of Freight Forwarders Associations (2024). <em>FIATA Model Rules for Freight Forwarding Services.</em> Geneva: FIATA.</li>
+    <li>World Bank (2023). <em>Logistics Performance Index 2023.</em> Washington D.C.: World Bank Group.</li>
+  </ul>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">FREIGHT<span>FWD</span> — Activity 2.2.1</div>
+  <div class="footer-right">
+    International Trade Logistics<br>
+    Universidad — Comercio Internacional 2025<br>
+    <span style="color:var(--orange)">Researched & Designed with Claude AI</span>
+  </div>
+</footer>
+
+</body>
+</html>
